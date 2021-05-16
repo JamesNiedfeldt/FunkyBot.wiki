@@ -1,3 +1,38 @@
+### Version 2.0.0
+- :star: FunkyBot commands now use a different syntax for arguments.
+    - Instead of arguments surrounded by _double_ brackets and separated by the `|` character, individual arguments now must be in their own separate set of _single_ brackets. For example, now instead of `!choose [[X|Y]]`, you would send `!choose [X][Y]`.
+    - Commands that take multiple arguments can read them from anywhere in the message, even if there are characters in between them.
+    - This change also means that the `|` character is no longer used in parsing arguments (except for `!magic`, see below) meaning it can be used in the argument itself.
+- :star: Added the `!game` command to search [Giant Bomb](https://giantbomb.com) for video game information.
+    - Send a single game name to search for it and get certain information such as platforms, companies that worked on it, and similar games.
+    - For example, to search for Minecraft, send: `!game [Minecraft]`.
+- :star: Added the `!rps` command to play rock paper scissors.
+    - Send either `rock`, `paper`, or `scissors` to play against FunkyBot.
+    - For example to play rock paper scissors choosing paper, send: `!rps [paper]`.
+- `!remind` and `!announce` have received additional flexibility in how they parse dates.
+    - They can now accept 2-digit years. For example, `21` will be read as `2021`.
+    - Timezones are now expected in hour offsets rather than as 4-digit time offsets. For example, instead of `-0600` or `+1250`, you would now use `-6` or `+12.5` respectively.
+    - The date argument is now optional. If it is missing, the date is set to the current date based on the timezone passed in to the argument. For example, sending `!remind [6:00 pm -6]` will set a reminder for 6:00 pm on the current date in the UTC-6 timezone.
+- The `!magic` command has additional functionality and a change in the embedded result.
+    - Magic card embeds are now colored according to the cards' color identity.
+    - Cards with multiple text boxes on the same face are now formatted in the embed differently to save on space.
+    - You can now search for specific printings of Magic cards by adding the `|` character and the set code you want to search for, such as `!magic [Lightning Bolt|4ED]`. If FunkyBot can't find that particular printing, it will run a general search for the card. This is currently the only command that still uses the `|` symbol to parse arguments.
+- The `!calc` command can now accept more complex equations.
+    - It can now differentiate better between negative numbers and the subtraction symbol. For example, `6-6` would originally result in an error as FunkyBot would read it as "six negative six"; now FunkyBot properly reads it as "six minus six" and returns `0` as expected.
+    - It can now support implicit multiplication. For example, `2(2)` would originally result in an error; now FunkyBot reads it as `2 * 2` and returns `4` as expected.
+    - It now supports base 10 logarithms `log()` and absolute value `abs()` as functions.
+- The `!hello` command now contains an abridged list of changes, as well as a link to the full changelog.
+- The `!magic` and `!wiki` commands now add their API hosts' website in their embed footers.
+- Arguments that accept messages in addition to proper arguments (such as `!remind` or `!poll`) will now collapse extra spaces down to a single one between each word.
+- The command list provided by `!help` is now much easier to read.
+- :computer: Added a configuration file, `files/funkybot.conf`, to allow for easy customization of certain aspects. More properties may be added in the future. Editing properties requires restarting FunkyBot. If any properties (not related to enabling/disabling commands) are missing or malformed, FunkyBot will not start.
+    - Name and email used for API requests as well as the bot's login token are now stored in this file.
+    - The Giant Bomb API key used for the `!game` command is stored in this file. If the command is disabled (see below for disabling commands) then this value can be left blank, but the property must still exist in the conf file.
+    - Certain values used by FunkyBot, such as maximum number of arguments in some commands or the maximum time allowed for `!time` can be customized via configuration properties.
+    - You can now set whether or not `!react` and `!cute` delete their respective messages when they post pictures. `!cute` being able to delete messages is a new feature. If message deletion is enabled but FunkyBot's permissions do not allow it to delete messages, it will act as normal and post the picture without deleting the message.
+    - Commands can now be disabled by adding a property to the conf file, such as `magic=false`. There are default properties set to `true` in the `files/funkybot.conf.sample` file that only exist there for convenience as those commands make API requests or tag @everyone and thus may be likely candidates for disabling. Setting a command's property to `true` is redundant, as if a command isn't present in the conf file it is considered enabled by default.
+- :boom: Fixed bug where `!remind` and `!announce` would not correctly accept time between 12:00 and 12:59 AM or PM.
+---
 ### Version 1.9.0
 - :star: Added the `!calc` command to perform mathematical calculations.
     - Send a single equation as an argument to calculate it. This command can support +, -, *, /, ^ (exponent) operators, the sqrt() (square root) function, and parentheses.
