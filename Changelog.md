@@ -1,3 +1,18 @@
+### Version 2.0.1
+- The `!hello` command now lists the most popular commands as well as the number of timers (reminders and polls) that are currently running.
+- The `!game` command no longer returns pinball tables.
+- When searching for a random `!magic` card with additional Scryfall search syntax, the `|` character is now used to separate the word "random" from the search syntax. For example, searching for a random red and green commander would now be done by sending `!magic [random|is:commander c=gr]`.
+- The `!magic` command now returns an error if an argument has nothing to the left of a `|` character (eg, `!magic [|lea]`).
+- The `!magic` command is now more accurate with returning the correct card if a specific printing is requested but not found.
+- Text with dynamic variables now properly pluralize (eg, "1 hour" instead of "1 hours").
+- :boom: Fixed bug where the `!game` command would fail if the retrieved game was missing some information.
+- :boom: Fixed bug where the `!calc` command would not properly read equations if there were more negative symbols than operands.
+- :computer: Added the `reset_command_usage` property to `files/funkybot.conf`. This is a boolean property that determines whether or not to clear command usage statistics that are listed when the `!hello` command is used. 
+    - If the property is set to false, any uses of commands will be recorded and persist even if FunkyBot is restarted. 
+    - If this property is set to true, then when FunkyBot starts up it will act as if no commands had been logged for statistics.
+    - Note that this property is checked when FunkyBot starts up, not shuts down. If the property is set to true (ie, configured to forget usage stats) but set to false _before_ starting FunkyBot up again, then the statistics from the last runtime will not be forgotten. Likewise if the property is set to false (ie, configured to remember usage stats) but set to true before starting FunkyBot again, the stats will be forgotten.
+- :computer: **IMPORTANT:** Starting with FunkyBot version 2.0.1, the database file used to keep track of reminders is renamed from `reminders.db` to `funkydb.db` as it now holds more data, resulting in the need of a more accurate name. This change does not destroy the data from the old `reminders.db`, however data can no longer be read from that file. It is possible to save data from `reminders.db` by renaming the file to `funkydb.db` _before_ running the new version of FunkyBot. If the new version of FunkyBot is started before renaming the file, then the only way to get lost data from `reminders.db` is to manually migrate it into the new database.
+---
 ### Version 2.0.0
 - :star: FunkyBot commands now use a different syntax for arguments.
     - Instead of arguments surrounded by _double_ brackets and separated by the `|` character, individual arguments now must be in their own separate set of _single_ brackets. For example, now instead of `!choose [[X|Y]]`, you would send `!choose [X][Y]`.
