@@ -1,3 +1,19 @@
+### Version 2.0.2
+- Polls will now be pinned for their duration if FunkyBot has permission to manage messages. If it does not have permission then this will be ignored and the poll will start and run as normal. This feature can be toggled with a new property (see below).
+- Poll results now include a jump link to return to the original poll message.
+- The `!hello` command now displays the percentage of total command calls that each of the top commands make up.
+- :boom: Fixed bug where FunkyBot would be able to start a poll despite not having permissions to add reactions.
+- :boom: Fixed bug where specific incorrect commands would result in an automatically generated command suggestion instead of a pre-programmed one (for example, `!mtg` would suggest `!game` instead of the intended `!magic`).
+- :boom: Fixed bug where the `!time` command would accept negative time arguments and durations totalling less than one second.
+- :boom: Further fixes to the `!game` command if the retrieved game is missing information.
+- :boom: Fixed a bug where command usage would not be recorded for `!time`, `!remind`, `!announce`, and `!poll` without additional user input.
+- :computer: Added the `poll_pin` property to `files/funkybot.conf`. This is a boolean property that determines if FunkyBot will try to pin polls or not.
+    - If this property is set to false, polls will not be pinned.
+    - If this property is set to true and FunkyBot has permissions to manage messages, polls will be pinned until they finish or are stopped early via the `!end` command.
+    - Regardless of this setting, FunkyBot will keep track of active polls in the database and unpin them when they're finished, even if they are cut short due to FunkyBot shutting down. If this happens, the next time FunkyBot boots up it will check for polls it pinned previously and unpin them as it is unable to finish them. Note that poll states are NOT saved in the database and if FunkyBot shuts down, polls cannot be finished and results cannot be displayed.
+ - :computer: Added the `debug` property to `files/funkybot.conf`. 
+    - If this property is set to true, FunkyBot will output any exceptions to stderr. Regardless of this setting, exceptions will also be written to the logs in `files/logs/`.
+---
 ### Version 2.0.1
 - The `!hello` command now lists the most popular commands as well as the number of timers (reminders and polls) that are currently running.
 - The `!game` command no longer returns pinball tables.
