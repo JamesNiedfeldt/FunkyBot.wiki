@@ -1,3 +1,12 @@
+### Version 2.0.3
+- The `!magic` command now shows the set code of cards in the embed footer.
+- :boom: Fixed bug where a backtick in nicknames or certain argument strings would break the formatting of the resulting messages.
+- :computer: Various improvements to the handling of configuration properties
+    - Properties set in `files/funkybot.conf` are now case-insensitive.
+    - If the `debug` property is set to true, FunkyBot will output the value of each property on startup. Regardless of this setting, it will also output the value of each property into the runtime logs at `/files/logs/`.
+- :computer: Added the `magic_ignore_digital` property to `files/funkybot.conf`.
+    - If this property is set to true, FunkyBot will attempt to find a non-digital, non-memorabilia printing of a card fetched with the `!magic` command if the card it initally finds is a digital printing. If it is unable to find a non-digital printing or if a digital set was specified when the card was searched for, the originally fetched card will be returned. Random card searches will also force non-digital printings.
+---
 ### Version 2.0.2
 - Polls will now be pinned for their duration if FunkyBot has permission to manage messages. If it does not have permission then this will be ignored and the poll will start and run as normal. This feature can be toggled with a new property (see below).
 - Poll results now include a jump link to return to the original poll message.
